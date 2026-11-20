@@ -135,7 +135,7 @@ int WallPaperSetter::RunWallPaperSetter()
 		UINT monitorCount = 0;
 		pDesktopWallpaper->GetMonitorDevicePathCount(&monitorCount);
 		int monitorCount2 = GetSystemMetrics(SM_CMONITORS);
-		if (monitorCount2 == 3) {
+		if (monitorCount2 >= 3) {
 			LPWSTR monitor1ID = nullptr;
 			LPWSTR monitor2ID = nullptr;
 			LPWSTR monitor3ID = nullptr;
@@ -145,6 +145,8 @@ int WallPaperSetter::RunWallPaperSetter()
 			hr = pDesktopWallpaper->GetMonitorDevicePathAt(myConf->display3, &monitor3ID);
 
 			BackgroungTriplet choosenBackgrounds = random_element(myConf->backgrounds);
+			//BackgroungTriplet choosenBackgrounds = myConf->backgrounds[11];
+
 			if (SUCCEEDED(hr)) {
 
 				// 3. Set the wallpaper for the specific monitor ID
