@@ -73,3 +73,5 @@ Testing/
 /WinSmallTools
 /Release
 /Debugtinyxml
+bin
+obj
