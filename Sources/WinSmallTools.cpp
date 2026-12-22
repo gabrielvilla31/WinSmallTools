@@ -9,6 +9,7 @@
 #include <thread>
 #include <wtsapi32.h>
 #include <tlhelp32.h>
+#include "AppConfig.h"
 #include "WallPaperSetter.h"
 #include "ChromeDeamon.h"
 #include "StreamDeckServer.h"
@@ -29,9 +30,15 @@ int main(int argc, char* argv[]) {
 		return 1;
 	}
 	std::string configFilePath = argv[1];
+	AppConfig appConfig;
+	if (!appConfig.LoadFromFile(configFilePath))
+	{
+		std::cerr << "Failed to load shared config file: " << configFilePath << std::endl;
+		return 1;
+	}
 
 	//Wallpaper thread
-	WallPaperSetter myWallPaperSetter(configFilePath);
+	WallPaperSetter myWallPaperSetter(appConfig.wallpaperConfig);
 	using namespace std::chrono_literals;
 	std::thread wallpaperThread([&myWallPaperSetter]()
 		{
@@ -59,10 +66,10 @@ int main(int argc, char* argv[]) {
 		});
 
 	//StreamDeckServer thread
-	StreamDeckServer myStreamDeckServer{};
-	std::thread streamDeckThread([&myStreamDeckServer, &configFilePath]()
+	StreamDeckServer myStreamDeckServer(appConfig.streamDeckConfig);
+	std::thread streamDeckThread([&myStreamDeckServer]()
 		{
-			myStreamDeckServer.run(configFilePath);
+			myStreamDeckServer.run();
 		});
 	streamDeckThread.detach();
 

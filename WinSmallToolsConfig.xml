@@ -1,41 +1,46 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <config>
-	<defaultWallpaperPath path="D:\Doc2\Background\z.jpg" />
-	<monitorDisplay display1="2" display2="3" display3="1" />
-	<backgroungTriplets folderPath="D:\Doc2\Background\">
-		<backgroungTriplet id="0" wallpaper1="z.jpg" wallpaper2="camping1.jpg" wallpaper3="lac1.jpg" />
-		<backgroungTriplet id="1" wallpaper1="foret1.jpg" wallpaper2="lac1.jpg" wallpaper3="foret2.jpg" />
-		<backgroungTriplet id="2" wallpaper1="escalade1.jpg" wallpaper2="paysage1.jpg" wallpaper3="paysage2.jpg" />
-		<backgroungTriplet id="3" wallpaper1="z.jpg" wallpaper2="spirited1.png" wallpaper3="spirited2.png" />
-		<backgroungTriplet id="4" wallpaper1="z.jpg" wallpaper2="arrietty1.jpg" wallpaper3="arrietty2.jpg" />
-		<backgroungTriplet id="5" wallpaper1="z.jpg" wallpaper2="whisper1.jpg" wallpaper3="whisper2.jpg" />
-		<backgroungTriplet id="6" wallpaper1="n64W.jpg" wallpaper2="nesW.png" wallpaper3="gamecubeW.jpg" />
-		<backgroungTriplet id="7" wallpaper1="snowy_mountain1.jpg" wallpaper2="snowy_mountain2.jpg" wallpaper3="snowy_mountain3.jpg" />
-		<backgroungTriplet id="8" wallpaper1="firewatch1.jpg" wallpaper2="firewatch2.jpg" wallpaper3="firewatch3.jpg" />
-		<backgroungTriplet id="9" wallpaper1="milwaukee1.jpg" wallpaper2="milwaukee2.jpg" wallpaper3="milwaukee3.jpg" />
-		<backgroungTriplet id="10" wallpaper1="tower1.png" wallpaper2="tower2.png" wallpaper3="tower3.png" />
-		<backgroungTriplet id="11" wallpaper1="audio_wave1.jpg" wallpaper2="audio_wave2.jpg" wallpaper3="audio_wave3.jpg" />
-		<backgroungTriplet id="12" wallpaper1="lake1.jpg" wallpaper2="lake2.jpg" wallpaper3="lake3.jpg" />
-		<backgroungTriplet id="13" wallpaper1="portal1.jpg" wallpaper2="portal2.jpg" wallpaper3="portal3.jpg" />
-	</backgroungTriplets>
-	<node 
-		id="Button 1" 
-		actionPress="script" argPress="C:\Simulator\scripts\basex\RunBaseXHTTPServer.bat" 
-		actionHold="script" argHold="C:\Simulator\scripts\basex\StopBaseXHTTPServer.bat"
-	/>
-	<node 
-		id="Button 2" 
-		actionPress="script" argPress="E:\Projet\Houston\HOUMTA\deploy\startup\Start_Local_BUS.bat"
-		actionHold="script" argHold="E:\Projet\Houston\HOUMTA\deploy\startup\KillAll.bat"
-	/>
-	<node 
-		id="Button 3" 
-		actionPress="lock" argPress=""
-		actionHold="shutdown" argHold=""
-	/>
-	<node 
-		id="Button 4" 
-		actionPress="script" argPress=""
-		actionHold="script" argHold=""
-	/>
+	<wallpaperSetter>
+		<defaultWallpaperPath path="D:\Doc2\Background\z.jpg" />
+		<monitorDisplay display1="2" display2="3" display3="1" />
+		<backgroungTriplets folderPath="D:\Doc2\Background\">
+			<backgroungTriplet id="0" wallpaper1="z.jpg" wallpaper2="camping1.jpg" wallpaper3="lac1.jpg" />
+			<backgroungTriplet id="1" wallpaper1="foret1.jpg" wallpaper2="lac1.jpg" wallpaper3="foret2.jpg" />
+			<backgroungTriplet id="2" wallpaper1="escalade1.jpg" wallpaper2="paysage1.jpg" wallpaper3="paysage2.jpg" />
+			<backgroungTriplet id="3" wallpaper1="z.jpg" wallpaper2="spirited1.png" wallpaper3="spirited2.png" />
+			<backgroungTriplet id="4" wallpaper1="z.jpg" wallpaper2="arrietty1.jpg" wallpaper3="arrietty2.jpg" />
+			<backgroungTriplet id="5" wallpaper1="z.jpg" wallpaper2="whisper1.jpg" wallpaper3="whisper2.jpg" />
+			<backgroungTriplet id="6" wallpaper1="n64W.jpg" wallpaper2="nesW.png" wallpaper3="gamecubeW.jpg" />
+			<backgroungTriplet id="7" wallpaper1="snowy_mountain1.jpg" wallpaper2="snowy_mountain2.jpg" wallpaper3="snowy_mountain3.jpg" />
+			<backgroungTriplet id="8" wallpaper1="firewatch1.jpg" wallpaper2="firewatch2.jpg" wallpaper3="firewatch3.jpg" />
+			<backgroungTriplet id="9" wallpaper1="milwaukee1.jpg" wallpaper2="milwaukee2.jpg" wallpaper3="milwaukee3.jpg" />
+			<backgroungTriplet id="10" wallpaper1="tower1.png" wallpaper2="tower2.png" wallpaper3="tower3.png" />
+			<backgroungTriplet id="11" wallpaper1="audio_wave1.jpg" wallpaper2="audio_wave2.jpg" wallpaper3="audio_wave3.jpg" />
+			<backgroungTriplet id="12" wallpaper1="lake1.jpg" wallpaper2="lake2.jpg" wallpaper3="lake3.jpg" />
+			<backgroungTriplet id="13" wallpaper1="portal1.jpg" wallpaper2="portal2.jpg" wallpaper3="portal3.jpg" />
+		</backgroungTriplets>
+	</wallpaperSetter>
+
+	<streamDeckServer>
+		<node 
+			id="Button 1" 
+			actionPress="script" argPress="C:\Simulator\scripts\basex\RunBaseXHTTPServer.bat" 
+			actionHold="script" argHold="C:\Simulator\scripts\basex\StopBaseXHTTPServer.bat"
+		/>
+		<node 
+			id="Button 2" 
+			actionPress="script" argPress="E:\Projet\Houston\HOUMTA\deploy\startup\Start_Local_BUS.bat"
+			actionHold="script" argHold="E:\Projet\Houston\HOUMTA\deploy\startup\KillAll.bat"
+		/>
+		<node 
+			id="Button 3" 
+			actionPress="lock" argPress=""
+			actionHold="shutdown" argHold=""
+		/>
+		<node 
+			id="Button 4" 
+			actionPress="script" argPress=""
+			actionHold="script" argHold=""
+		/>
+	</streamDeckServer>
 </config>

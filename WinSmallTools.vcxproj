@@ -151,12 +151,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Sources\AppConfig.cpp" />
     <ClCompile Include="Sources\StreamDeckServer.cpp" />
     <ClCompile Include="Sources\\ChromeDeamon.cpp" />
     <ClCompile Include="Sources\\WallPaperSetter.cpp" />
     <ClCompile Include="Sources\\WinSmallTools.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Headers\AppConfig.h" />
     <ClInclude Include="Headers\StreamDeckServer.h" />
     <ClInclude Include="Headers\\ChromeDeamon.h" />
     <ClInclude Include="Headers\\WallPaperSetter.h" />

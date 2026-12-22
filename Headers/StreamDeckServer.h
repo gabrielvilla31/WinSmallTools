@@ -1,10 +1,14 @@
 #pragma once
 
 #include <string>
+#include "AppConfig.h"
 
 class StreamDeckServer
 {
 public:
-	StreamDeckServer() = default;
-	void run(const std::string& configFilePath);
+	StreamDeckServer(const StreamDeckConfig& config);
+	void run();
+
+private:
+	StreamDeckConfig myConf;
 };

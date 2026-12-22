@@ -1,90 +1,14 @@
 ﻿#include <iostream>
 #include <string>
 #include <vector>
-#include "tinyxml.h"
 #include <windows.h>
 #include <thread>
 #include "StreamDeckServer.h"
 
-// Declare actionBoutton struct type
-struct actionBoutton {
-	std::string id;
-	std::string actionToPerfomPress;
-	std::string argPress;
-	std::string actionToPerfomHold;
-	std::string argHold;
-};
-
-
-bool isXmlFileValid(const std::string& filePath)
-{
-	TiXmlDocument xmlDoc;
-	if (!xmlDoc.LoadFile(filePath.c_str()))
-	{
-		std::cout << "Failed to parse XML file: " << filePath << std::endl;
-		std::cout << "Error description: " << xmlDoc.ErrorDesc() << std::endl;
-		return false;
-	}
-
-	return true;
-}
-
-
-void ReadConfig(const std::string& path, std::vector<actionBoutton>& buttonsAction) {
-	if (isXmlFileValid(path.c_str()))
-	{
-		TiXmlDocument xmlDoc(path.c_str());
-		if (xmlDoc.LoadFile())
-		{
-			// XML file loaded successfully
-			TiXmlElement* rootElement = xmlDoc.RootElement();
-			if (rootElement)
-			{
-				//Read XML files and add actions
-				TiXmlElement* child = rootElement->FirstChildElement("node");
-				while (child) {
-					const char* id = child->Attribute("id");
-					const char* actionPress = child->Attribute("actionPress");
-					const char* argPress = child->Attribute("argPress");
-					const char* actionHold = child->Attribute("actionHold");
-					const char* argHold = child->Attribute("argHold");
-
-					if (id && actionPress && argPress && actionHold && argHold)
-					{
-						struct actionBoutton temp;
-						temp.id = id;
-						temp.actionToPerfomPress = actionPress;
-						temp.argPress = argPress;
-						temp.actionToPerfomHold = actionHold;
-						temp.argHold = argHold;
-						buttonsAction.push_back(temp);
-					}
-					else
-					{
-						std::cerr << "Invalid node entry in config; skipping.\n";
-					}
-					child = child->NextSiblingElement();
-				}
-			}
-		}
-		else
-		{
-			std::cerr << "Syntax error on config file \n";
-
-		}
-
-	}
-	else
-	{
-		std::cerr << "Error reading on Config file \n";
-
-	}
-}
-
 //arg press : 1 for press, 0 for hold
-std::string GetAction(const std::string& id, const std::vector<actionBoutton>& buttonsAction, bool press) {
+std::string GetAction(const std::string& id, const std::vector<StreamDeckAction>& buttonsAction, bool press) {
 
-	for (int i = 0; i < buttonsAction.size(); i++)
+	for (std::size_t i = 0; i < buttonsAction.size(); i++)
 	{
 		if (id == buttonsAction[i].id)
 		{
@@ -98,9 +22,9 @@ std::string GetAction(const std::string& id, const std::vector<actionBoutton>& b
 }
 
 
-std::string GetArg(const std::string& id, const std::vector<actionBoutton>& buttonsAction, bool press) {
+std::string GetArg(const std::string& id, const std::vector<StreamDeckAction>& buttonsAction, bool press) {
 
-	for (int i = 0; i < buttonsAction.size(); i++)
+	for (std::size_t i = 0; i < buttonsAction.size(); i++)
 	{
 		if (id == buttonsAction[i].id)
 		{
@@ -199,7 +123,7 @@ void ShutdownPC() {
 	system("shutdown /s /t 0");
 }
 
-void ExecuteAction(const std::string& id, const std::vector<actionBoutton>& buttonsAction)
+void ExecuteAction(const std::string& id, const std::vector<StreamDeckAction>& buttonsAction)
 {
 	//Read Acion and do it
 	size_t delimiterPos = id.find('/');
@@ -228,7 +152,7 @@ void ExecuteAction(const std::string& id, const std::vector<actionBoutton>& butt
 }
 
 
-void Loop(const std::vector<actionBoutton>& buttonsAction)
+void Loop(const std::vector<StreamDeckAction>& buttonsAction)
 {
 	HANDLE hSerial;
 	DCB dcbSerialParams = { 0 };
@@ -240,7 +164,7 @@ void Loop(const std::vector<actionBoutton>& buttonsAction)
 
 	while (true) {
 
-		for (int i = 0; i < ports.size(); i++) {
+		for (std::size_t i = 0; i < ports.size(); i++) {
 			//open serial port
 			hSerial = CreateFileA(ports[i].c_str(), GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
 			if (hSerial == INVALID_HANDLE_VALUE) {
@@ -303,10 +227,13 @@ void Loop(const std::vector<actionBoutton>& buttonsAction)
 }
 
 
-void StreamDeckServer::run(const std::string& configFilePath)
+StreamDeckServer::StreamDeckServer(const StreamDeckConfig& config)
+	: myConf(config)
 {
-	std::vector<actionBoutton> buttonsAction;
+}
 
-	ReadConfig(configFilePath, buttonsAction);
-	Loop(buttonsAction);
+
+void StreamDeckServer::run()
+{
+	Loop(myConf.buttonsAction);
 }
