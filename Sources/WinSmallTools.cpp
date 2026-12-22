@@ -11,6 +11,7 @@
 #include <tlhelp32.h>
 #include "WallPaperSetter.h"
 #include "ChromeDeamon.h"
+#include "StreamDeckServer.h"
 
 
 
@@ -56,6 +57,14 @@ int main(int argc, char* argv[]) {
 			myChromeDeamon.run();
 
 		});
+
+	//StreamDeckServer thread
+	StreamDeckServer myStreamDeckServer{};
+	std::thread streamDeckThread([&myStreamDeckServer, &configFilePath]()
+		{
+			myStreamDeckServer.run(configFilePath);
+		});
+	streamDeckThread.detach();
 
 	
 	ChromeDeamonThread.join();

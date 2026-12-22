@@ -18,4 +18,24 @@
 		<backgroungTriplet id="12" wallpaper1="lake1.jpg" wallpaper2="lake2.jpg" wallpaper3="lake3.jpg" />
 		<backgroungTriplet id="13" wallpaper1="portal1.jpg" wallpaper2="portal2.jpg" wallpaper3="portal3.jpg" />
 	</backgroungTriplets>
+	<node 
+		id="Button 1" 
+		actionPress="script" argPress="C:\Simulator\scripts\basex\RunBaseXHTTPServer.bat" 
+		actionHold="script" argHold="C:\Simulator\scripts\basex\StopBaseXHTTPServer.bat"
+	/>
+	<node 
+		id="Button 2" 
+		actionPress="script" argPress="E:\Projet\Houston\HOUMTA\deploy\startup\Start_Local_BUS.bat"
+		actionHold="script" argHold="E:\Projet\Houston\HOUMTA\deploy\startup\KillAll.bat"
+	/>
+	<node 
+		id="Button 3" 
+		actionPress="lock" argPress=""
+		actionHold="shutdown" argHold=""
+	/>
+	<node 
+		id="Button 4" 
+		actionPress="script" argPress=""
+		actionHold="script" argHold=""
+	/>
 </config>
