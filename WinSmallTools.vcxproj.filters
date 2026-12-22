@@ -15,21 +15,21 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="WinSmallTools.cpp">
+    <ClCompile Include="Sources\\WallPaperSetter.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="WallPaperSetter.cpp">
+    <ClCompile Include="Sources\\ChromeDeamon.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="ChromeDeamon.cpp">
+    <ClCompile Include="Sources\\WinSmallTools.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="WallPaperSetter.h">
+    <ClInclude Include="Headers\\ChromeDeamon.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="ChromeDeamon.h">
+    <ClInclude Include="Headers\\WallPaperSetter.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
